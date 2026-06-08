@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 120" role="img" aria-labelledby="title desc">
+  <title id="title">Coalition for Open Governance</title>
+  <desc id="desc">Coalition for Open Governance proof of concept credit mark</desc>
+  <rect width="420" height="120" rx="18" fill="#ffffff"/>
+  <circle cx="62" cy="60" r="34" fill="#111827"/>
+  <circle cx="62" cy="60" r="18" fill="none" stroke="#f5c542" stroke-width="9"/>
+  <path d="M62 24v14M62 82v14M26 60h14M84 60h14M36.5 34.5l10 10M77.5 75.5l10 10M87.5 34.5l-10 10M46.5 75.5l-10 10" stroke="#111827" stroke-width="7" stroke-linecap="round"/>
+  <text x="124" y="48" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" fill="#111827">Coalition for Open Governance</text>
+  <text x="124" y="76" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#334155">Civic data for public accountability</text>
+  <text x="124" y="98" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#64748b">Proof of concept under RCGG umbrella</text>
+</svg>
