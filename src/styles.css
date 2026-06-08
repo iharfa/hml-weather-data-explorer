@@ -455,7 +455,8 @@ td {
 }
 
 .cog-logo {
-  width: min(100%, 330px);
+  width: min(100%, 520px);
+  max-height: 120px;
   height: auto;
   margin-bottom: 24px;
 }
