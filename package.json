@@ -1,0 +1,11 @@
+{
+  "name": "hulhule-met-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive public weather and climate dashboard for Hulhule daily data from Maldives Meteorological Service.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "python -m http.server 5173"
+  },
+  "license": "UNLICENSED"
+}

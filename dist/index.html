@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hulhule Weather and Climate Dashboard</title>
+    <meta name="description" content="Interactive public dashboard for Hulhule daily weather data shared by Maldives Meteorological Service." />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero section-card">
+        <div class="brand-row">
+          <div class="source-logos">
+            <div class="logo-card">
+              <img id="mmsLogo" src="https://www.meteorology.gov.mv/favicon.ico" alt="Maldives Meteorological Service logo" />
+              <span id="mmsLogoFallback" class="logo-fallback hidden">Maldives Meteorological Service</span>
+            </div>
+            <div class="logo-card cog-card">
+              <img id="cogLogo" src="https://what-da-moody.vercel.app/assets/cog-logo.svg" alt="Coalition for Open Governance logo" />
+              <span id="cogLogoFallback" class="logo-fallback hidden">Coalition for Open Governance</span>
+            </div>
+          </div>
+          <div class="hero-copy">
+            <p class="eyebrow">Civic data for public accountability</p>
+            <h1>Hulhule weather and climate explorer</h1>
+            <p>
+              An interactive proof of concept developed by the Coalition for Open Governance using daily weather data shared by Maldives Meteorological Service.
+            </p>
+          </div>
+        </div>
+        <div class="credit-grid">
+          <div>
+            <h2>Data credit</h2>
+            <p>
+              Weather observations are credited to Maldives Meteorological Service. The dataset covers Hulhule and includes daily temperature, humidity, wind, rainfall, and sunshine fields.
+            </p>
+          </div>
+          <div>
+            <h2>Developed by COG</h2>
+            <p>
+              The Coalition for Open Governance operates under the umbrella of the Raajje Coalition for Good Governance. Its mandate focuses on open governance, collective civil society engagement, advocacy, participation, and capacity building to strengthen transparency, human rights, democracy, and civic influence in public policy in the Maldives.
+            </p>
+          </div>
+        </div>
+      </header>
+
+      <section class="notice section-card">
+        <div>
+          <p class="eyebrow">Dataset resolution</p>
+          <h2>Daily data file detected</h2>
+          <p>
+            This file has one row per day. True hourly, 6 hour, and 12 hour aggregation needs sub-daily observations. The dashboard treats the provided daily record as the 24 hour layer and adds weekly, monthly, and yearly rollups.
+          </p>
+        </div>
+        <div class="scale-pills" aria-label="Available and unavailable time scales">
+          <button disabled>Hourly</button>
+          <button disabled>6 hour</button>
+          <button disabled>12 hour</button>
+          <button class="active">24 hour daily</button>
+          <button class="active">Weekly</button>
+          <button class="active">Monthly</button>
+          <button class="active">Yearly</button>
+        </div>
+      </section>
+
+      <section class="controls section-card">
+        <div class="control-block">
+          <label for="startDate">Start date</label>
+          <input id="startDate" type="date" />
+        </div>
+        <div class="control-block">
+          <label for="endDate">End date</label>
+          <input id="endDate" type="date" />
+        </div>
+        <div class="control-block">
+          <label for="traceMode">Trace rainfall</label>
+          <select id="traceMode">
+            <option value="0.05">Count TR as 0.05 mm</option>
+            <option value="0">Count TR as 0 mm</option>
+          </select>
+        </div>
+        <div class="control-actions">
+          <button id="applyFilters" class="primary">Apply range</button>
+          <button id="resetFilters">Reset</button>
+          <button id="downloadCsv">Download filtered CSV</button>
+        </div>
+      </section>
+
+      <section id="kpiGrid" class="kpi-grid"></section>
+
+      <section class="section-card insights-card">
+        <div>
+          <p class="eyebrow">Automatic insights</p>
+          <h2>Weather and climate signals</h2>
+        </div>
+        <div id="insightsList" class="insights-list"></div>
+      </section>
+
+      <section class="chart-grid two-col">
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Temperature</p>
+              <h2>Temperature explorer</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="tempScale">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+              <select id="tempMode">
+                <option value="all">Max, mean, min</option>
+                <option value="peaks">Period peaks</option>
+                <option value="anomaly">Monthly anomaly</option>
+              </select>
+            </div>
+          </div>
+          <div id="tempChart" class="chart"></div>
+        </article>
+
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Rainfall</p>
+              <h2>Rainfall explorer</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="rainScale">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+              <select id="rainMode">
+                <option value="total">Rainfall total</option>
+                <option value="wetdays">Wet days</option>
+                <option value="cumulative">Cumulative by year</option>
+              </select>
+            </div>
+          </div>
+          <div id="rainChart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="chart-grid two-col">
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Wind</p>
+              <h2>Wind rose</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="windRoseType">
+                <option value="mean">Mean wind</option>
+                <option value="max">Maximum wind</option>
+              </select>
+            </div>
+          </div>
+          <div id="windRoseChart" class="chart"></div>
+        </article>
+
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Wind speed</p>
+              <h2>Wind speed over time</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="windScale">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+          </div>
+          <div id="windSpeedChart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="chart-grid two-col">
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Anomalies</p>
+              <h2>Monthly anomaly explorer</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="anomalyMetric">
+                <option value="temperature">Temperature anomaly</option>
+                <option value="rainfall">Rainfall anomaly</option>
+                <option value="wind">Wind anomaly</option>
+              </select>
+            </div>
+          </div>
+          <div id="anomalyChart" class="chart"></div>
+        </article>
+
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Humidity and sun</p>
+              <h2>Humidity and sunshine</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="sunScale">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+                <option value="monthly" selected>Monthly</option>
+                <option value="yearly">Yearly</option>
+              </select>
+            </div>
+          </div>
+          <div id="sunHumidityChart" class="chart"></div>
+        </article>
+      </section>
+
+      <section class="chart-grid two-col">
+        <article class="chart-card section-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Seasonality</p>
+              <h2>Month by year heatmap</h2>
+            </div>
+            <div class="chart-controls">
+              <select id="heatmapMetric">
+                <option value="mean_temp">Mean temperature</option>
+                <option value="max_temp">Peak temperature</option>
+                <option value="rainfall">Rainfall total</option>
+                <option value="wind">Mean wind speed</option>
+              </select>
+            </div>
+          </div>
+          <div id="heatmapChart" class="chart"></div>
+        </article>
+
+        <article class="section-card table-card">
+          <div class="chart-header">
+            <div>
+              <p class="eyebrow">Records</p>
+              <h2>Extreme event table</h2>
+            </div>
+            <input id="eventSearch" type="search" placeholder="Filter table" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Metric</th>
+                  <th>Date</th>
+                  <th>Value</th>
+                  <th>Context</th>
+                </tr>
+              </thead>
+              <tbody id="extremesTable"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <footer class="footer section-card">
+        <p>
+          Proof of concept by Coalition for Open Governance. Weather data credited to Maldives Meteorological Service. Built as a static dashboard for Vercel deployment.
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
