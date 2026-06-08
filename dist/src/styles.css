@@ -434,29 +434,59 @@ td {
 
 .footer {
   display: grid;
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 18px;
   margin-bottom: 24px;
 }
 
-.footer-logos {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(220px, 420px));
-  gap: 14px;
+.footer-credit-card {
+  padding: 28px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.footer-card-logo {
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.cog-logo {
+  width: min(100%, 330px);
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.footer-logo-plate {
+  width: min(100%, 390px);
+  min-height: 100px;
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  display: flex;
   align-items: center;
 }
 
-.footer-logos img {
+.mms-logo {
   width: 100%;
-  max-height: 120px;
-  object-fit: contain;
-  border-radius: 18px;
-  background: #fff;
+  max-height: 74px;
 }
 
-.footer-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
+.footer-credit-card h2 {
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  line-height: 1.1;
+  letter-spacing: -0.045em;
+  margin-bottom: 12px;
+}
+
+.footer-credit-card p {
+  font-size: 1rem;
+  line-height: 1.7;
 }
 
 .hidden {
@@ -494,8 +524,7 @@ td {
 
   .hero,
   .notice,
-  .footer-grid,
-  .footer-logos,
+  .footer,
   .chart-title-row {
     grid-template-columns: 1fr;
   }
